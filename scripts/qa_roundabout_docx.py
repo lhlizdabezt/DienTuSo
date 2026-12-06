@@ -13,11 +13,8 @@ from lxml import etree
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCX = (
-    Path(sys.argv[1]).resolve()
-    if len(sys.argv) > 1
-    else ROOT / "25DTV_DKD3_22207056_24207030_RoundaboutTrafficLightController_Seminar.docx"
-)
+PUBLIC_REPORT = "Roundabout-Traffic-Light-Controller-Report.docx"
+DOCX = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / PUBLIC_REPORT
 REPORT = ROOT / "build" / "roundabout_docx_qa.json"
 HARDWARE_PHOTOS = [
     ROOT / "assets" / "seminar" / "hardware-front.jpg",
@@ -28,9 +25,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 EXPECTED = [
     "Lương Hải Long",
-    "22207056",
     "Đoàn Minh Nhật",
-    "24207030",
     "25DTV_DKD3",
     "ETC00002",
     "Bùi Trọng Tú",
@@ -90,6 +85,17 @@ visible_text = "\n".join(node.text or "" for node in document.element.iter(qn("w
 
 for token in EXPECTED:
     check(token in visible_text, f"Required text: {token}", "present", results)
+identifier_cells = re.findall(r"(?m)^(Withheld|[0-9]{8})$", visible_text)
+public_ids_removed = identifier_cells == ["Withheld"] * 6
+original_ids_present = len(identifier_cells) == 6 and len(set(identifier_cells)) == 2 and all(
+    cell.isdigit() and identifier_cells.count(cell) == 3 for cell in identifier_cells
+)
+check(
+    public_ids_removed or (DOCX.name != PUBLIC_REPORT and original_ids_present),
+    "Student identifier cells",
+    "Six withheld identifiers in the public report or the repeated pairs in an original",
+    results,
+)
 for token in BANNED:
     check(token.lower() not in (visible_text + relationships).lower(), f"Removed legacy source: {token}", "absent", results)
 check("Signature" not in visible_text, "Academic-integrity signature table removed", "Signature label absent", results)

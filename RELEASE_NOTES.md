@@ -1,5 +1,14 @@
 # Release Notes
 
+## v1.2.1 - Public Seminar Report and Slides
+
+Released December 7, 2026.
+
+- Added a 43-page, searchable PDF of the final roundabout-controller report. It preserves the figures, equations, 46 links, and Word pagination.
+- Added review copies of the editable Word report and seven-slide PowerPoint deck with both authors credited. The public copies omit institutional student identifiers.
+- Updated the report verifier to accept the public Word copy and documented the report formats on the project page.
+- Passed the Word report checks and the ten valid transitions, six unused-state recoveries, and sixteen decoder cases.
+
 ## v1.2.0 - Final Seminar and Review Package
 
 Release date: August 24, 2026

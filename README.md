@@ -32,7 +32,7 @@ The final controller uses the 10-state sequence `8, 9, 10, 11, 12, 0, 1, 2, 3, 4
 | Circuit behavior | Demonstrated | Importable CircuitJS source and launch link |
 | Physical implementation | Documented | Original breadboard photographs and recorded demonstration |
 | Seminar report | Passed | 52 of 52 automated document checks |
-| Public deliverables | Published | Versioned release with report, slides, submission bundle, and source snapshot |
+| Public deliverables | Published | Searchable PDF, editable Word report, PowerPoint deck, and tagged source |
 
 <p align="center">
   <img src="assets/roundabout-motion.gif" alt="Animated ten-state traffic-light sequence" width="880">
@@ -169,17 +169,12 @@ RELEASE_NOTES.md              Version history and release scope
 | Class | 25DTV_DKD3 |
 | Academic year | 2025-2026 |
 | Instructor | Dr. Bùi Trọng Tú |
-| Team | Lương Hải Long, 22207056; Đoàn Minh Nhật, 24207030 |
+| Team | Lương Hải Long and Đoàn Minh Nhật |
 | Institution | Faculty of Electronics and Telecommunications, VNUHCM - University of Science |
 
 ## Release deliverables
 
-The [latest release](https://github.com/lhlizdabezt/DienTuSo/releases/latest) is the review package. It includes:
-
-- the verified seminar report in DOCX format;
-- the presentation deck in PPTX format;
-- the complete seminar submission bundle, including the recorded demonstration; and
-- a source snapshot tied to the release tag.
+The [latest release](https://github.com/lhlizdabezt/DienTuSo/releases/latest) contains the 43-page seminar report as a searchable PDF and an editable Word document, the seven-slide PowerPoint presentation, a source archive, and SHA-256 checksums. The report documents the counter state table, minimized Boolean equations, simulation, and bench checks. The [recorded demonstration](https://youtu.be/cp_W2NxVCSE) shows the automatic and manual clock modes.
 
 ## Frequently asked questions
 
@@ -206,7 +201,6 @@ Use the [latest GitHub release](https://github.com/lhlizdabezt/DienTuSo/releases
 | Channel | Link |
 |---|---|
 | Work email | [luonghailong.work@gmail.com](mailto:luonghailong.work@gmail.com) |
-| Student email | [22207056@student.hcmus.edu.vn](mailto:22207056@student.hcmus.edu.vn) |
 | Telephone / Zalo | [+84 988 114 708](tel:+84988114708) |
 | LinkedIn | [linkedin.com/in/lhlizdabezt](https://www.linkedin.com/in/lhlizdabezt) |
 | Facebook | [facebook.com/wageseadrake](https://www.facebook.com/wageseadrake) |

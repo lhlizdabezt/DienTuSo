@@ -7,7 +7,7 @@
 - **Class:** 25DTV_DKD3
 - **Academic year:** 2025-2026
 - **Instructor:** Dr. Bùi Trọng Tú
-- **Team members:** Lương Hải Long - 22207056; Đoàn Minh Nhật - 24207030
+- **Team members:** Lương Hải Long and Đoàn Minh Nhật
 - **Published demonstration:** [DIGITAL ELECTRONIC PROJECT - TRAFFIC LIGHT](https://youtu.be/cp_W2NxVCSE)
 - **Published video duration:** 2 minutes 35 seconds
 - **Script options:** A compact 2:35 narration followed by an extended 11-to-12-minute defense script
@@ -18,7 +18,7 @@
 
 ### 00:00-00:20 - Introduction
 
-> Good morning, Dr. Bùi Trọng Tú. We are Lương Hải Long, student ID 22207056, and Đoàn Minh Nhật, student ID 24207030, from class 25DTV_DKD3. This is our Digital Electronics project: a four-entry roundabout traffic-light controller implemented with gate-level logic and JK flip-flops.
+> Good morning, Dr. Bùi Trọng Tú. We are Lương Hải Long and Đoàn Minh Nhật from class 25DTV_DKD3. We designed a four-entry roundabout traffic-light controller using gate-level logic and JK flip-flops for our Digital Electronics project.
 
 ### 00:20-00:48 - Architecture and operating modes
 
@@ -65,7 +65,7 @@
 
 **Narration:**
 
-> Good morning, Dr. Bùi Trọng Tú. We are Lương Hải Long, student ID 22207056, and Đoàn Minh Nhật, student ID 24207030, from class 25DTV_DKD3. This is our Digital Electronics final project for course ETC00002. Our topic is the design, simulation, and hardware verification of a four-entry roundabout traffic-light controller using gate-level digital logic and JK flip-flops.
+> Good morning, Dr. Bùi Trọng Tú. We are Lương Hải Long and Đoàn Minh Nhật from class 25DTV_DKD3. For our Digital Electronics final project (ETC00002), we designed and simulated a four-entry roundabout traffic-light controller using gate-level digital logic and JK flip-flops. We then checked its operation on a breadboard.
 
 ### 00:30-01:05 - Assignment constraints and design scope
 
@@ -227,8 +227,8 @@ Digital Electronics final project for ETC00002, class 25DTV_DKD3, academic year 
 
 Team members:
 
-- Lương Hải Long - 22207056
-- Đoàn Minh Nhật - 24207030
+- Lương Hải Long
+- Đoàn Minh Nhật
 
 Circuit: https://www.falstad.com/circuit/circuitjs.html?ctz=CQAgjCAMB0l3BWEDYCYDMqDsrUE4AOLSAgsJANgBYQtlJkBTAWjDACgB3EVrMVHmDwDe-QRQaQugviLATxVAuMnsAxjLGsFokXgoga6FnXTQC+bFlJUw1hNiQw4EKQHNNeg7p4FJUdgAnT0FhEOZMfzB4eGkfCNQGVgQCGgTVACVwyJkqNJz-KgZoqFKYBHYAeUEqHB5cNLAi5WYGsvZ5JG0letJxTF7lA2c4dAtSPCo8SYosPEgKOPJUnhzkxNWNqW51pLXyDdaEYaXakTbd+tQabZq61uu7kXQHAODWM9XX7WovgWKYksKL8It95CChP8lrJQnJgY0wrcfgi4T1WIj2B5kmDUC1yGCxKpyN42IdUMdBJB7uThsgOhTmPokjTfPp6hSiQzrGkWcwsBQWizOd4JIKGQ4xbSkUyrmlpudHkj+CC-Dx5b5VDt1Q85WFmKrpXrVfqBvrNTxubLfKa2kiCDbHiaRAa4vbnUkKAyXTtRVbmJ7vLa4gG-SGzQEsqwDjwikk2N8xjdSkVkGUoNAKjsCCDealJQEs2jc2i2XaSySwOhvKWlpXqxWq7CC4I602o4dIc2o430XJW0cTjs2D3eaTmRza99Yy2ccoldHWLi1Tp+HO4jLe8u40upOQknh+asBb5jVW5yB-nSfX0BzxZucJz7qQz7y2oU++3pD+2uweK1-vBed8eAQLReSmQNHxjNlb2YCCahuJY4DxPJKRIVYViVZCMLlb9Ey7Ug9mPfVjVxNcs1Im8NzI38dBoxk6KguCYKaNJLQ+RCdnYzs+RWDiu241CzTjVC7TgBCNXHQdJPZbx2KFV1xP41hsP46UVyXf10MXci720njfR0rsKEdeQPUdBSfQsl9tMs3wISNEFfjtJy0hMtzOLvUydHcu9PKAi1ICMBNXluALQQEVc-mbUllxAcKa24KKIvALQArC742QC65zV8vkgpAPL0ukIrXgIGDiu4PK2V8nLm2qgxszlaSmri8r6wCeQBF9Bhjn8AQABNGAAMwAQwAVwAGwAF2YSbGAG0pXHTSAOC6wrtIGPrNgvEAhrGqbZvmxaIGW5w1pMjaWl+bb-RoQaRomma5oW8A03OjpLrPGMelsbw8mUB6Due463v8D71u+uD5EMGHoYMIGnqO17TrKWALoEKH8L+nDdv2pGXsW4o0dWz6BGwOQwn2MJEcOwmwZJjGL3uMz4o7BRaZBlGGYhy6KcEJd9iXTnkaJnn0bJ2gCvSQqGRyEX6bOlameIHk+jDGiFdB1HJAl9bVdk2XIIRvbHrp0Hid10m902JIECEi57aTS8KhtmW4IdNIqAGBgXaQ0y9WiR0ff9-IRCUPZgLg09w7REOrI8mNTWcuJvZEEE05AwlU9NUDw9zndpHQHsAfi4jS6wx1S5U6zpP1IsvTRHGwulzPi-++P4pLgZ25jGGwpLmGoeb6RYpS01KtSrw2bi252uijdJ-nhiQA3RKQL1HH65aEedmr261m2pFM+YCVbZAwuh03nvW8718EiunbbnvgZX13wq6i3zt34N0uDbu5s-9fiGRTtwLAjYI60EbOacBtIepdkdkJVmp9RJAgYH-AqFd6SRySKRR0Bpdq9WwefTcOomy+1TJmSkVc0RBy9t6Lu-1VS9zgj0Su9C9hTgYSlaODAWGQKVDoJ2KhcaCL2CsLGmFU5NxkS0TurCWi3WrlgnY4VIE8MSLpDRm0yToWPsnL2cNQF9xFIYkkh5j5wzsIBDsFi4gXB4tY8h0ISSBwsV2Jxvs6jmn5kZfm5oFE-TkeXNhcRh5x0OCov0eCaD93sY8GGdU4ncCSQjCkySLzpLSSSBQtxRwcxZrk6QdVNy+M7EicKmjoorwqZlGx+464IE3nDYeGSIjlxacRYx7Trphw9J5HpJiSHv0CQ-EpncSmdnGVHVm1de5RJ4RVV4Cz5lx2WaEsBEDjSzO4cg-C2h0G7LCFvKpIzTlwyqR7KOFwT6XMzkiO5poeL3I6HxSs34HHoDAoqcApxqSmXQB8xUSxcTMlMvwMFAzVyQoFsaXZoKNQCxVKoRIdAoxTiUvGfOAgaAAB0AAOCAABqSxAWuLkM0Zx5B0CCHQEgkkCLtClD9tS2lqEx7QqnsyyhILtkMohHXZUjR+VGBmagX4Ty6U0G6ZWVCEIpWr0FQijl4rYnZyHKqrli5gFQs1fK1C8jZVJlYAqkObt+A+xnJeChRCNUCoFk8wVnwyEfDqPhJUnx9kWsxlIjVAwrEYB9VC6McYFwyrDY0SlACPX6UDlGmVShlBf0TeIDxKamUfBvIa9NkqhIhwAM60sPMlI14AdxvWmoEcajB2CoqLQYEtVAElLjxYSklGhuwGGrhC9Bv1wCwBiIOwdYATCGGgNMCdk7J3UCcAO1wQQBbiW7YkXqhJwCxCxD25AWgt1HzTX0ZNB7DUrsMLQlNCymhHopQejZapULqMmDQKg3TH2GCUq+l5KSsmZIMO64pFJ9mvr-VqA1fEP3iQeehE5UH16tBg9We9sGP0wQ-S6Oti5xJ5xbCsLDNAADigQAD240AB2A1a1UlhoBFY04Ig0ZAAR4jZHpBb1LqxjJ7Gu0tKkXWoWyh0DSyivhojpHyPcGppjdm5p9gKD451BANLGT3toZAR4FddpICoZ209eJVNPtCXWvdCB3HCaY2J5APkaAH2AtZiz4NineOZji9e-N4LRBTPBW47n0Fsm84bLzQUpJSx5FBFk+EWRYbyRSLD0RovqvXXFyKkAGQ0VuP-GisXAx9DySmMZKYz45d6kuaIdQCujypAIM+JXnhbHK-cHI-8CgUboBrCk98WSmdEyVOWGwNbZe61loYKWJyFpNTundXy5DloYGNSa+aa3ocrONuQk3EWtuJewQju1LVFGmOulaq1jjkm5ZjTbtBwC0lsAsfbIw4B-iO0gU67AgA
 
