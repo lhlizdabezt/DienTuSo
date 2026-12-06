@@ -31,14 +31,14 @@ The final controller uses the 10-state sequence `8, 9, 10, 11, 12, 0, 1, 2, 3, 4
 | Counter and decoder equations | Verified | Node.js test covers the valid cycle, unused-state recovery, and green-phase exclusion |
 | Circuit behavior | Demonstrated | Importable CircuitJS source and launch link |
 | Physical implementation | Documented | Original breadboard photographs and recorded demonstration |
-| Seminar report | Passed | 52 of 52 automated document checks |
+| Seminar report | Passed | Automated checks cover equations, references, images, and document structure |
 | Public deliverables | Published | Searchable PDF, editable Word report, PowerPoint deck, and tagged source |
 
 <p align="center">
   <img src="assets/roundabout-motion.gif" alt="Animated ten-state traffic-light sequence" width="880">
 </p>
 
-<p align="center"><em>Figure 1. Ten-state 4-1-4-1 sequence. The animation contains no moving connector lines.</em></p>
+<p align="center"><em>Figure 1. One cycle of the ten-state 4-1-4-1 sequence.</em></p>
 
 ## System design
 
@@ -104,6 +104,10 @@ Therefore, `G_AC G_BD = 0` for every four-bit input. The implementation also map
 
 The evidence records functional behavior in the documented course setup. It does not constitute environmental, reliability, or road-safety certification.
 
+## Worked examples
+
+The [Digital Electronics worked examples](docs/digital-electronics-worked-examples.pdf) cover pulse timing, two's-complement overflow, Gray code, XOR, and voltage noise margins. The final example applies Boolean reasoning to the controller's green-signal decoder. The [Typst source](docs/digital-electronics-worked-examples.typ) builds with `typst compile docs/digital-electronics-worked-examples.typ`.
+
 ## Reproduce the checks
 
 Requirements: Git, Node.js 18 or later, and Python 3.10 or later. The required Python packages are pinned in `requirements.txt`.
@@ -151,6 +155,7 @@ assets/
   seminar/                    Final diagrams and hardware photographs
 docs/
   video-narration.md          Compact and extended demonstration scripts
+  digital-electronics-worked-examples.*  PDF and editable Typst source
 simulation/
   roundabout-final-circuit.txt  Importable CircuitJS source
   roundabout-final-link.txt     Hosted CircuitJS launch URL

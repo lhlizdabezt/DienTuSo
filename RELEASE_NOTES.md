@@ -1,5 +1,13 @@
 # Release Notes
 
+## v1.2.2 - Digital Electronics Worked Examples
+
+Released December 7, 2026.
+
+- Added a two-page worked-example guide covering pulse timing, binary encodings, XOR, voltage margins, and the roundabout decoder. Its editable Typst source is included.
+- Rechecked the guide's calculations, rendered both PDF pages, and reran the full counter and decoder logic suite.
+- Included the existing public seminar report and slides alongside the new guide and updated source archive.
+
 ## v1.2.1 - Public Seminar Report and Slides
 
 Released December 7, 2026.
