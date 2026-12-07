@@ -117,6 +117,8 @@ The evidence records functional behavior in the documented course setup. It does
 
 The [Digital Electronics worked examples](docs/digital-electronics-worked-examples.pdf) cover pulse timing, two's-complement overflow, Gray code, XOR, and voltage noise margins. The final example applies Boolean reasoning to the controller's green-signal decoder. The [Typst source](docs/digital-electronics-worked-examples.typ) builds with `typst compile docs/digital-electronics-worked-examples.typ`.
 
+The [Chapter 2 solutions](docs/digital-electronics-number-systems.pdf) contain 50 worked answers on number representations, binary arithmetic, parity, Hamming codes, and cyclic redundancy checks. The English edition preserves the recorded answer order and includes the [editable Typst source](docs/digital-electronics-number-systems.typ).
+
 ## Reproduce the checks
 
 Requirements: Git, Node.js 18 or later, and Python 3.10 or later. The required Python packages are pinned in `requirements.txt`.
