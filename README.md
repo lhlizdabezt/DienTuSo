@@ -28,7 +28,7 @@ The final controller uses the 10-state sequence `8, 9, 10, 11, 12, 0, 1, 2, 3, 4
 
 | Review item | Status | Evidence |
 |---|---|---|
-| Counter and decoder equations | Verified | Node.js test covers the valid cycle, unused-state recovery, and green-phase exclusion |
+| Counter and decoder equations | Verified | Node.js checks the 10 valid transitions, all six unused-state destinations, and the exact lamp pairs for all 16 inputs |
 | Circuit behavior | Demonstrated | Importable CircuitJS source and launch link |
 | Physical implementation | Documented | Original breadboard photographs and recorded demonstration |
 | Seminar report | Passed | Automated checks cover equations, references, images, and document structure |
@@ -81,7 +81,16 @@ The paired output decoder is:
 | A/C | `G_AC = Q3 Q2'` | `Y_AC = Q3 Q2` | `R_AC = Q3'` |
 | B/D | `G_BD = Q3' Q2'` | `Y_BD = Q3' Q2` | `R_BD = Q3` |
 
-Therefore, `G_AC G_BD = 0` for every four-bit input. The implementation also maps each unused state to the valid cycle after one selected clock edge.
+For each stable four-bit input, the model selects exactly one color for A/C and one for B/D. It always selects red for the opposing pair when one pair shows green or yellow.
+
+| Unused state | A/C before the clock edge | B/D before the clock edge | Next state |
+|---|---|---|---|
+| 5 or 6 | Red | Yellow | 10 |
+| 7 | Red | Yellow | 8 |
+| 13 or 14 | Yellow | Red | 2 |
+| 15 | Yellow | Red | 0 |
+
+The unused states rejoin the valid cycle on the next selected clock edge. These results describe the Boolean model evaluated at stable inputs. The hardware demonstration records the automatic and manual clock modes separately.
 
 <p align="center">
   <img src="assets/seminar/03_jk_karnaugh_maps.png" alt="Karnaugh maps for the four JK flip-flop input pairs" width="940">
@@ -123,8 +132,8 @@ Expected output:
 
 ```text
 PASS: 10 valid state transitions follow the 4-1-4-1 sequence.
-PASS: 6 unused states recover to the valid sequence in one clock edge.
-PASS: all 16 decoder inputs preserve mutually exclusive green phases.
+PASS: 6 unused states recover to their documented targets in one clock edge.
+PASS: the exact A/C and B/D lamp pair matches for all 16 decoder inputs.
 ```
 
 Open the final simulation on Windows:
@@ -142,10 +151,10 @@ python .\scripts\generate_report_figures.py
 python .\scripts\render_assets.py
 ```
 
-Run the final-report QA check when the release DOCX is available at the repository root:
+Download the editable report from the [latest release](https://github.com/lhlizdabezt/DienTuSo/releases/latest) and pass its path to the report check.
 
 ```powershell
-python .\scripts\qa_roundabout_docx.py
+python .\scripts\qa_roundabout_docx.py "C:\path\to\Roundabout-Traffic-Light-Controller-Report.docx"
 ```
 
 ## Repository map
@@ -173,8 +182,8 @@ RELEASE_NOTES.md              Version history and release scope
 | Course | Digital Electronics, ETC00002 |
 | Class | 25DTV_DKD3 |
 | Academic year | 2025-2026 |
-| Instructor | Dr. Bùi Trọng Tú |
-| Team | Lương Hải Long and Đoàn Minh Nhật |
+| Instructor | Dr. Bui Trong Tu |
+| Team | Luong Hai Long and Doan Minh Nhat |
 | Institution | Faculty of Electronics and Telecommunications, VNUHCM - University of Science |
 
 ## Release deliverables
@@ -201,12 +210,13 @@ Use the [latest GitHub release](https://github.com/lhlizdabezt/DienTuSo/releases
 
 ## Author contact
 
-**Lương Hải Long** - Electronics and Telecommunications student, VNUHCM - University of Science
+**Luong Hai Long** - Electronics and Telecommunications Engineering student, VNUHCM - University of Science
 
 | Channel | Link |
 |---|---|
 | Work email | [luonghailong.work@gmail.com](mailto:luonghailong.work@gmail.com) |
-| Telephone / Zalo | [+84 988 114 708](tel:+84988114708) |
+| Telephone | [+84 988 114 708](tel:+84988114708) |
+| WhatsApp and Zalo | [WhatsApp](https://wa.me/84988114708) and [Zalo](https://zalo.me/84988114708) |
 | LinkedIn | [linkedin.com/in/lhlizdabezt](https://www.linkedin.com/in/lhlizdabezt) |
 | Facebook | [facebook.com/wageseadrake](https://www.facebook.com/wageseadrake) |
 | Instagram | [instagram.com/lhlizdabezt](https://www.instagram.com/lhlizdabezt) |

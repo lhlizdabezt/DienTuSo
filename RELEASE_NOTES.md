@@ -1,5 +1,13 @@
 # Release Notes
 
+## v1.2.3 - Full Lamp Schedule Verification
+
+Released December 7, 2026.
+
+- Verified the exact A/C and B/D lamp pair for every stable four-bit input, including the six states outside the operating cycle.
+- Checked each unused state's documented one-clock recovery destination and added the transition table to the README.
+- Repackaged the project source alongside the original public report, slides, and worked examples.
+
 ## v1.2.2 - Digital Electronics Worked Examples
 
 Released December 7, 2026.

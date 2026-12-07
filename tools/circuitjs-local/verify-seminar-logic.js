@@ -4,6 +4,13 @@ const assert = require('node:assert/strict');
 
 const validSequence = [8, 9, 10, 11, 12, 0, 1, 2, 3, 4];
 const validStates = new Set(validSequence);
+const recoveryTargets = new Map([[5, 10], [6, 10], [7, 8], [13, 2], [14, 2], [15, 0]]);
+const lampSchedule = [
+  { states: [0, 1, 2, 3], lit: ['acRed', 'bdGreen'] },
+  { states: [4, 5, 6, 7], lit: ['acRed', 'bdYellow'] },
+  { states: [8, 9, 10, 11], lit: ['acGreen', 'bdRed'] },
+  { states: [12, 13, 14, 15], lit: ['acYellow', 'bdRed'] },
+];
 
 function bit(state, index) {
   return (state >> index) & 1;
@@ -49,25 +56,22 @@ for (let index = 0; index < validSequence.length; index += 1) {
 const unusedStates = Array.from({ length: 16 }, (_, state) => state).filter(
   (state) => !validStates.has(state),
 );
-for (const state of unusedStates) {
-  assert.ok(validStates.has(nextState(state)), `unused state ${state} must recover in one clock edge`);
+assert.deepEqual([...recoveryTargets.keys()], unusedStates);
+for (const [state, expected] of recoveryTargets) {
+  assert.ok(validStates.has(expected), `recovery target ${expected} must belong to the valid cycle`);
+  assert.equal(nextState(state), expected, `unused state ${state} must recover to ${expected}`);
 }
 
-for (let state = 0; state < 16; state += 1) {
-  const outputs = decoder(state);
-  assert.ok(!(outputs.acGreen && outputs.bdGreen), `state ${state} violates green-phase exclusion`);
-  assert.equal(
-    Number(outputs.acGreen) + Number(outputs.acYellow) + Number(outputs.acRed),
-    1,
-    `state ${state} must select one A/C color`,
-  );
-  assert.equal(
-    Number(outputs.bdGreen) + Number(outputs.bdYellow) + Number(outputs.bdRed),
-    1,
-    `state ${state} must select one B/D color`,
-  );
+assert.deepEqual(lampSchedule.flatMap(({ states }) => states), Array.from({ length: 16 }, (_, state) => state));
+for (const { states, lit } of lampSchedule) {
+  for (const state of states) {
+    const activeLights = Object.entries(decoder(state))
+      .filter(([, active]) => active)
+      .map(([light]) => light);
+    assert.deepEqual(new Set(activeLights), new Set(lit), `state ${state} must select the specified A/C and B/D lamps`);
+  }
 }
 
 console.log('PASS: 10 valid state transitions follow the 4-1-4-1 sequence.');
-console.log('PASS: 6 unused states recover to the valid sequence in one clock edge.');
-console.log('PASS: all 16 decoder inputs preserve mutually exclusive green phases.');
+console.log('PASS: 6 unused states recover to their documented targets in one clock edge.');
+console.log('PASS: the exact A/C and B/D lamp pair matches for all 16 decoder inputs.');
