@@ -117,7 +117,11 @@ The evidence records functional behavior in the documented course setup. It does
 
 The [Digital Electronics worked examples](docs/digital-electronics-worked-examples.pdf) cover pulse timing, two's-complement overflow, Gray code, XOR, and voltage noise margins. The final example applies Boolean reasoning to the controller's green-signal decoder. The [Typst source](docs/digital-electronics-worked-examples.typ) builds with `typst compile docs/digital-electronics-worked-examples.typ`.
 
+The [Chapter 1 solutions](docs/digital-electronics-digital-concepts.pdf) explain 75 answers on signals, pulse timing, analog-to-digital and digital-to-analog conversion, logic functions, and IC packaging. The [Typst source](docs/digital-electronics-digital-concepts.typ) is editable.
+
 The [Chapter 2 solutions](docs/digital-electronics-number-systems.pdf) contain 50 worked answers on number representations, binary arithmetic, parity, Hamming codes, and cyclic redundancy checks. The English edition preserves the recorded answer order and includes the [editable Typst source](docs/digital-electronics-number-systems.typ).
+
+The [Chapter 3 solutions](docs/digital-electronics-logic-gates.pdf) explain 57 answers on gate behavior, logic symbols, timing diagrams, and logic families. The [Typst source](docs/digital-electronics-logic-gates.typ) is editable. The chapter notes preserve the student's answers and explanations and refer readers to the course assignment for the associated figures.
 
 ## Reproduce the checks
 
@@ -166,7 +170,8 @@ assets/
   seminar/                    Final diagrams and hardware photographs
 docs/
   video-narration.md          Compact and extended demonstration scripts
-  digital-electronics-worked-examples.*  PDF and editable Typst source
+  digital-electronics-*.pdf  Chapter solutions and independent worked examples
+  digital-electronics-*.typ  Editable Typst source for each guide
 simulation/
   roundabout-final-circuit.txt  Importable CircuitJS source
   roundabout-final-link.txt     Hosted CircuitJS launch URL

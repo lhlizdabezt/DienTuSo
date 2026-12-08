@@ -1,5 +1,19 @@
 # Release Notes
 
+## v1.2.5 - Digital Concepts and Logic Gates Solution Notes
+
+Released December 8, 2026.
+
+- Added English editions of the student solutions for Chapter 1 (75 items) and Chapter 3 (57 items) as selectable PDFs and editable Typst.
+- Verified the answers against the chapter sources in their original order and checked all six rendered pages.
+- Reran the roundabout logic verification for the ten normal transitions, six recovery destinations, and sixteen decoder cases.
+
+## v1.2.4 - Number Systems Solution Notes
+
+Released December 8, 2026.
+
+- Added 50 English solution explanations on number systems, binary arithmetic, parity, Hamming codes, and cyclic redundancy checks.
+
 ## v1.2.3 - Full Lamp Schedule Verification
 
 Released December 7, 2026.
