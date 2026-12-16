@@ -1,5 +1,11 @@
 # Release Notes
 
+## v1.2.6 - CircuitJS wiring and lamp states
+
+The CircuitJS wiring check traces the JK inputs and twelve LED connections for all sixteen stable states. It checks ten normal transitions and six one-clock recoveries. The separate three-bit study includes its own Python test and editable Typst source.
+
+Two additional breadboard photographs and four simulator captures illustrate the paired outputs. The one-page wiring reference explains the model assumptions and a recovery example. The seminar report and slides remain unchanged.
+
 ## v1.2.5 - Digital Concepts and Logic Gates Solution Notes
 
 Released December 8, 2026.

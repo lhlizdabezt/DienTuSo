@@ -18,21 +18,11 @@
 
 # Roundabout Traffic-Light Controller
 
-This repository documents a two-person Digital Electronics course project at the University of Science, Vietnam National University Ho Chi Minh City. The circuit controls four roundabout approaches without a microcontroller or programmable logic device. It combines an NE555 clock, an automatic/manual clock selector, four JK flip-flops, a minimized output decoder, CircuitJS simulation, and a breadboard prototype.
+Our two-person team built a four-way signal controller with an NE555 oscillator, four JK flip-flops and a gate decoder. A selector switches between automatic cycling and manual steps. The breadboard uses discrete logic throughout.
 
-The final controller uses the 10-state sequence `8, 9, 10, 11, 12, 0, 1, 2, 3, 4`. Approaches A/C share one phase and approaches B/D share the opposing phase. The decoder makes the two green phases mutually exclusive.
+The design repeats ten states in the order `8, 9, 10, 11, 12, 0, 1, 2, 3, 4`. Each opposing pair gets four counts of green and one of yellow. The [wiring check](scripts/check_wiring.py) reads the CircuitJS export and checks all 16 possible counter values, including six outside the normal cycle. The [one-page reference](docs/wiring.pdf) shows the calculations for one recovery step.
 
-> This is an educational prototype and not a certified controller for public-road deployment.
-
-## Project status
-
-| Review item | Status | Evidence |
-|---|---|---|
-| Counter and decoder equations | Verified | Node.js checks the 10 valid transitions, all six unused-state destinations, and the exact lamp pairs for all 16 inputs |
-| Circuit behavior | Demonstrated | Importable CircuitJS source and launch link |
-| Physical implementation | Documented | Original breadboard photographs and recorded demonstration |
-| Seminar report | Passed | Automated checks cover equations, references, images, and document structure |
-| Public deliverables | Published | Searchable PDF, editable Word report, PowerPoint deck, and tagged source |
+This course prototype models settled logic levels. The checks do not establish safe operation on public roads.
 
 <p align="center">
   <img src="assets/roundabout-motion.gif" alt="Animated ten-state traffic-light sequence" width="880">
@@ -113,6 +103,24 @@ The unused states rejoin the valid cycle on the next selected clock edge. These 
 
 The evidence records functional behavior in the documented course setup. It does not constitute environmental, reliability, or road-safety certification.
 
+### Four simulated phases
+
+Each capture shows one of the four lamp patterns in CircuitJS. The horizontal pair represents A/C. The vertical pair represents B/D. All four green counts for a pair produce the same visible pattern.
+
+| A/C green | A/C yellow |
+| --- | --- |
+| ![States 8 through 11, B/D red](assets/seminar/phase-08-ac-green.jpg) | ![State 12, B/D red](assets/seminar/phase-12-ac-yellow.jpg) |
+| **B/D green** | **B/D yellow** |
+| ![States 0 through 3, A/C red](assets/seminar/phase-00-bd-green.jpg) | ![State 4, A/C red](assets/seminar/phase-04-bd-yellow.jpg) |
+
+### Breadboard wiring
+
+| Four signal heads | Wiring from above |
+| --- | --- |
+| <img src="assets/seminar/signal-heads.jpg" width="295" alt="Four plug-in modules with red, yellow and green LEDs"> | <img src="assets/seminar/jumper-wiring.jpg" width="295" alt="Jumper wires between the logic packages on the left and four signal modules on the right"> |
+
+These assembly views record the physical connections. For timing and phase changes, see the [recorded demonstration](https://youtu.be/cp_W2NxVCSE).
+
 ## Worked examples
 
 The [Digital Electronics worked examples](docs/digital-electronics-worked-examples.pdf) cover pulse timing, two's-complement overflow, Gray code, XOR, and voltage noise margins. The final example applies Boolean reasoning to the controller's green-signal decoder. The [Typst source](docs/digital-electronics-worked-examples.typ) builds with `typst compile docs/digital-electronics-worked-examples.typ`.
@@ -123,18 +131,24 @@ The [Chapter 2 solutions](docs/digital-electronics-number-systems.pdf) contain 5
 
 The [Chapter 3 solutions](docs/digital-electronics-logic-gates.pdf) explain 57 answers on gate behavior, logic symbols, timing diagrams, and logic families. The [Typst source](docs/digital-electronics-logic-gates.typ) is editable. The chapter notes preserve the student's answers and explanations and refer readers to the course assignment for the associated figures.
 
+The [three-bit state tables](docs/sequential-logic/Digital-Electronics-Sequential-Logic.pdf) compare D and JK feedback circuits. The [source and test](docs/sequential-logic/) cover all eight inputs for each circuit. These are separate exercises from the four-bit controller.
+
 ## Reproduce the checks
 
-Requirements: Git, Node.js 18 or later, and Python 3.10 or later. The required Python packages are pinned in `requirements.txt`.
+Run these checks with Git, Node.js 18 or later, and Python 3.10 or later. No extra libraries are needed for the logic checks.
 
 ```powershell
 git clone https://github.com/lhlizdabezt/DienTuSo.git
 Set-Location .\DienTuSo
-python -m pip install -r .\requirements.txt
+python scripts/check_wiring.py
+python scripts/test_wiring.py
+python docs/sequential-logic/verify_states.py
 node .\tools\circuitjs-local\verify-seminar-logic.js
 ```
 
-Expected output:
+The Python wiring check reads the [final schematic](simulation/roundabout-final-circuit.txt), joins wires at their endpoints and traces the J, K, and lamp inputs. It expects this drawing's symbol sizes, orientation, and LED positions. The four flip-flops share the selector output. For each state it checks the next state and 12 LED drive levels, giving 16 transitions and 192 binary comparisons. The table uses R, Y, and G for red, yellow, and green. The test suite runs once on the submitted drawing and once on each of five deliberately altered copies in memory.
+
+The Node.js model checks the equations independently of the drawing. It should print the following three lines.
 
 ```text
 PASS: 10 valid state transitions follow the 4-1-4-1 sequence.
@@ -153,6 +167,7 @@ Alternatively, open CircuitJS and import [`simulation/roundabout-final-circuit.t
 Regenerate the repository visuals:
 
 ```powershell
+python -m pip install -r .\requirements.txt
 python .\scripts\generate_report_figures.py
 python .\scripts\render_assets.py
 ```
@@ -170,6 +185,8 @@ assets/
   seminar/                    Final diagrams and hardware photographs
 docs/
   video-narration.md          Compact and extended demonstration scripts
+  sequential-logic/           Three-bit exercises and tests
+  wiring.pdf                  CircuitJS connection check
   digital-electronics-*.pdf  Chapter solutions and independent worked examples
   digital-electronics-*.typ  Editable Typst source for each guide
 simulation/
@@ -209,7 +226,7 @@ The selector replaces the free-running oscillator path with a gated manual-step 
 
 ### How is conflicting green prevented?
 
-The decoder expressions depend on complementary values of `Q3`. A/C green requires `Q3 = 1`, while B/D green requires `Q3 = 0`; both cannot be true simultaneously.
+A/C green requires `Q3 = 1` and B/D green requires `Q3 = 0`. The two conditions exclude each other in every stable state. This argument leaves switching transients and propagation delays untested.
 
 ### Where are the complete report and video?
 

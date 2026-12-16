@@ -30,7 +30,7 @@
 
 ### 01:22-01:52 - Output decoding and safety
 
-> The lamp decoder depends only on Q three and Q two. Entries A and C share one phase, while B and D share the opposite phase. Their green equations are mutually exclusive because one contains Q three and the other contains its complement. Therefore, the two approach pairs can never receive green simultaneously, including during unused counter states.
+> The lamp decoder depends only on Q three and Q two. Entries A and C share one phase, while B and D share the opposite phase. Their green equations are mutually exclusive because one contains Q three and the other contains its complement. For all sixteen stable states, only one pair can have a green signal. This check excludes switching transients.
 
 ### 01:52-02:18 - Falstad verification
 
@@ -151,7 +151,7 @@
 
 > The lamp decoder uses only Q three and Q two. When Q three is one and Q two is zero, entries A and C are green. When both bits are one, A and C are yellow. When Q three is zero and Q two is zero, entries B and D are green. When Q three is zero and Q two is one, B and D are yellow. The red outputs are complementary pair-selection signals.
 
-> The two green equations contain Q three and its complement respectively. Their product is therefore always zero. This proves that the A-C green output and the B-D green output cannot be asserted at the same time, including in unused counter states. Each decoded signal is duplicated to the two opposite entries, so A matches C and B matches D exactly.
+> The two green equations contain Q three and its complement respectively. Their Boolean product is zero for all sixteen stable states, so the two green outputs exclude each other. This calculation assumes that all gates have settled. Each decoded signal is duplicated to the two opposite entries, so A matches C and B matches D exactly.
 
 ### 07:25-08:15 - Live automatic-mode demonstration
 
